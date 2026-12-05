@@ -10,7 +10,7 @@ release.mkdir(exist_ok=True)
 excluded={'.git','.venv','.local','.pytest_cache','__pycache__','node_modules','dist','release'}
 files=[path for path in ROOT.rglob('*') if path.is_file()
        and not any(part in excluded for part in path.relative_to(ROOT).parts)
-       and path.name not in {'.env','.DS_Store'} and path.suffix not in {'.pyc','.db','.zip'}]
+       and path.name not in {'.env','.DS_Store'} and path.suffix not in {'.pyc','.db','.zip','.mp4','.mov','.m4a'}]
 manifest={str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(files)}
 with ZipFile(release/'orchard-app.zip','w',ZIP_DEFLATED) as archive:
     for path in sorted(files):
