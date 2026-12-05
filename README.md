@@ -128,7 +128,7 @@ After starting Docker, run `.venv/bin/python scripts/check_shopper_isolation.py`
 
 ## Reproducibility and deployment limits
 
-The current source was verified as a clean local Git checkout of the packaged working snapshot, with no `.venv`, `node_modules`, runtime databases or model weights, a no-cache application build, and newly created Compose PostgreSQL/model volumes. Fresh seeding, OAuth login and a full mock purchase were tested. An MIT software license is included. A published Git repository URL has not been verified; repository publication and submission report/video are separate from this runnable local artifact.
+The current source was verified as a clean local Git checkout of the packaged working snapshot, with no `.venv`, `node_modules`, runtime databases or model weights, a no-cache application build, and newly created Compose PostgreSQL/model volumes. Fresh seeding, OAuth login and a full mock purchase were tested. An MIT software license is included. The public repository is https://github.com/seoeunjungg/safeose-shopping (published and anonymously accessible December 4, 2026). The ACM report is included; author recording and HotCRP submission remain pending. The recorded fresh-volume build above used the local snapshot before publication.
 
 Default Compose requires the local model service and an initial approximately 1.9 GB model download even though supported explicit requests avoid inference. It does not require an API key. `SHOPPING_MODEL` selects another model, but alternate models have not been validated. `SHOPPING_INTERPRETER=rules` is a legacy-parser setting, not a download-free mode for the current conversation flow. Startup pulls public images/dependencies/model artifacts; fully offline startup has not been verified.
 

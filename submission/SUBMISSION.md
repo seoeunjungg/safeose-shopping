@@ -20,9 +20,9 @@ A shopping task may begin on one agent replica and finish on another. Orchard im
 
 ## Before final submission
 
-- [ ] Public repository URL opens without account-specific access; source/license/data attribution/setup/evidence present.
+- [x] Public repository URL opens without account-specific access; source/license/data attribution/setup/evidence present.
 - [ ] Read the full report and confirm authorship, claims and selected area.
-- [ ] Check report <=5 main pages, <=7 total, ACM double column.
+- [x] Report verified: four pages total, ACM double column; every page rendered and visually inspected.
 - [ ] Record/watch 3–5-minute author-narrated demo; verify reviewer access to its link.
 - [ ] Sign in to HotCRP; inspect actual required fields, conflicts and attestations.
 - [ ] Upload final PDF and supply repository/video fields or links as requested.

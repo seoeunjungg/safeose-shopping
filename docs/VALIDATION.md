@@ -1,3 +1,13 @@
+# Submission packaging — December 4, 2026 (America/Chicago)
+
+Published the reviewed standalone repository at https://github.com/seoeunjungg/safeose-shopping under the signed-in account; anonymous GitHub API access returned HTTP200. Included the MIT license, attributed source datasets, setup/evaluation artifacts, and a four-page ACM sigconf/nonacm two-column report authored by Seoeun Jung (University of Illinois Urbana-Champaign, seoeunj2@illinois.edu). All four final PDF pages rendered and visually inspected; three main-content pages plus references on page4, no clipping or missing text. Report source/build instructions included. The Tectonic package cache supplied official acmart v1.83; no invented ACM publication/DOI metadata.
+
+Prepared a timed author-narrated recording script (~3m40s), exact replica stop/reset and database proof commands, abstract/metadata, and an honest pending-items checklist in submission/. **No demo video has yet been recorded and no HotCRP submission has been made.** The portal requires author sign-in and the rules require the authors to record/present the3–5minute video. The user independently reported the local test worked. Previous137-per-database results remain the baseline; no new application behavior change or rebenchmark. Only one pre-existing trailing whitespace in a test was removed; packaging ignore files exclude runtime dependencies, sessions, local secrets, compiler logs, and raw video from Git.
+
+A publication scan of118 shareable text files found no JWTs, private keys, AWS access-key patterns, or GitHub token patterns; excluded .local/.venv/node_modules/runtime DB/.env were checked in the staged file list. Demo passwords and mock payment references are intentionally public fixtures. This finite scan is not a security audit. Git CLI used the functioning ARM64 system binary; an official ARM64 gh release used existing keychain authentication without printing credentials.
+
+---
+
 # Submission-readiness pass — December 2, 2026 (America/Chicago)
 
 This entry supersedes the earlier unchanged-129-test pass below. Two demonstrated catalog fixes; architecture, mock execution and security policy unchanged. All new live checks ran against an isolated clean checkout/fresh PostgreSQL/model volumes before restoring the original app.
