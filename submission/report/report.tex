@@ -1,0 +1,134 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setcopyright{none}
+\emergencystretch=2em
+\title{Secure Task Continuity for Load-Balanced NLIP Shopping Agents}
+\author{Seoeun Jung}
+\affiliation{\institution{University of Illinois Urbana-Champaign}\city{Urbana}\state{Illinois}\country{USA}}
+\email{seoeunj2@illinois.edu}
+\begin{document}
+\begin{abstract}
+A shopping request may be interpreted by one agent replica and approved on another. Preserving conversation text alone is insufficient: the receiving replica must authenticate the shopper, recover the current basket, validate approval of an authoritative offer, and avoid another order after a retry. We implement Orchard, a locally runnable NLIP shopping prototype with a buyer client, one load-balanced endpoint, two interchangeable replicas, and shared PostgreSQL state. OAuth credentials travel inside NLIP; a structured, versioned placeOrder operation binds approval to a specific offer. Server checks enforce task and payment-reference ownership, an independent \$50 ceiling, offer validity, and at most one mock order per task. A fresh-install browser exercise stopped the first replica, completed the same basket on the survivor, and recovered a deliberately lost purchase response without reapproval. Sixteen concurrent purchase submissions produced one order. The final regression suite passed 137 tests on each of SQLite and PostgreSQL. These results demonstrate local process-failure recovery and bounded shopping authorization, not production payment execution or general language reliability.
+\end{abstract}
+\keywords{NLIP, access control, shopping agents, task continuity, idempotency}
+\maketitle
+\section{Problem and contribution}
+A shopper should be able to start a task on one agent replica and securely finish it on another, retaining the basket and creating at most one order. Load balancing sends consecutive requests to different processes. Process-local context can disappear on the next turn or when a replica stops. Shared state solves location of context, but does not itself prevent another shopper from reading a task, outdated approval, unauthorized payment-reference use, or concurrent duplicate purchases.
+
+We address these failures in a shopping workflow built on the Natural Language Interaction Protocol (NLIP)~\cite{nlip,ecma}. Our contribution is an integrated, reproducible task and authorization design: durable owned tasks and revisions, immutable offer snapshots, explicit structured approval, transactional deduplication, and shopper-facing recovery. The primary hackathon framing is the single-agent access-control portion of Area 06~\cite{safeose}. Identical replicas instantiate one implementation; they do not demonstrate independently developed-agent interoperability. We do not propose a new load-balancing algorithm or transaction primitive.
+
+The catalog supplies realistic names, package descriptions, and prices for exercising continuity through an ordinary shopping interface. Accounts, payment references, stock availability, and orders are demonstration artifacts. No real payment, shipment, or live retail integration occurs.
+
+\section{Architecture and trust boundary}
+\begin{figure}[t]
+\centering
+\fbox{\begin{minipage}{0.92\columnwidth}\centering
+Shopper: React request, clarification, review, confirmation\\[3pt]
+$\downarrow$\\
+Python buyer client: OAuth code + PKCE\\[3pt]
+$\downarrow$ NLIP text / authentication / conversation / JSON\\[3pt]
+HAProxy: one endpoint, no sticky sessions\\[3pt]
+$\swarrow$ \hspace{2cm} $\searrow$\\
+Replica A \hspace{1cm} Replica B\\[3pt]
+$\searrow$ \hspace{2cm} $\swarrow$\\
+PostgreSQL: tasks, turns, revisions, offers, orders, retry keys
+\end{minipage}}
+\caption{Each replica independently authenticates requests and recovers task state from the shared store.}
+\end{figure}
+
+The local Docker Compose deployment contains a React interface, Python/FastAPI buyer, Keycloak identity provider, HAProxy, two FastAPI shopping replicas, PostgreSQL via SQLAlchemy, and a shared Ollama service running Qwen2.5:3B. Keycloak supplies OAuth authorization-code login with PKCE; the buyer keeps access tokens server-side. Supported explicit quantities use deterministic parsing; other requests can use the local model. The model proposes constraints, not prices or authorization decisions.
+
+The verified token subject determines ownership. A conversation handle identifies state, not authority to access it. We consider a shopper with another valid account who supplies foreign task/offer/payment references, modifies structured arguments, submits stale approval, or retries concurrently. We exercise process loss and response loss after order commit. The identity provider, application/database code, and shared storage are trusted. Host compromise, malicious identity providers, database-administrator attacks, and real external payment failures are outside this evaluation. The local HTTP/development identity configuration is not a production security profile.
+
+\section{NLIP workflow and durable state}
+\subsection{Wire representation}
+The implementation pins nlip-sdk and nlip-server 0.1.3. SDK message models expose format, subformat, content, and additional submessages. Plain language uses text/english, OAuth credentials token/authentication, task correlation token/conversation, and application content structured/JSON. The SDK's legacy authorization-token helper is adapted using its actual submessage model to emit the standard authentication name. Browser traces redact credentials in both directions.
+
+NLIP transports our content; placeOrder is an application-owned operation rather than a protocol-reserved command. We do not claim certification of all NLIP modalities, transports, or ECMA-434 security profiles.
+
+\subsection{Round one: clarification and suggestions}
+For ``I need shampoo and conditioner under \$20,'' the buyer sends text and an authenticated NLIP envelope. A versioned startShopping request with an owner-scoped request key reserves the task before interpretation. The same initial key/text resumes that task; different text with the same key conflicts. This makes refresh during a slow request recoverable without starting another task.
+
+The model's proposed constraints are bounded, validated, and resolved against the catalog. Missing quantity or ambiguous product type stays unresolved. The example asks quantity, retains both products and budget, then asks hair/fabric/skin conditioner. ``One bottle each'' and an explicit hair choice produce specific catalog offers rather than an unannounced substitution. Unavailable or over-budget baskets remain editable; alternatives require an explicit shopper choice.
+
+Tasks store original request, draft, budget, status, turns, and revision. Continuations include expected revision and message key, preventing duplicate application of a reply. Revisions produce fresh offers and clear selection/consent. Offers include products, listing counts, unit prices, integer USD-cent totals, expiry, version, and a snapshot fingerprint. The catalog, not model text, determines price and capacity.
+
+\subsection{Round two: approval and order}
+A shopper selects an offer, reviews products/quantities/payment reference/total, checks explicit approval, and submits. The buyer sends JSON with schemaVersion, api=placeOrder, taskId, offerId, offerVersion, paymentAccount, currency, approval, and idempotencyKey. Approval contains a strict boolean and maximum total cents. Free-form ``yes'' and client-supplied price fields cannot purchase.
+
+The replica checks owner, current task state, payment-reference owner, quote ownership/version/revision/expiry, product availability, current price, and snapshot integrity. Before creating an order, the server recomputes total $T$ and enforces
+\[
+T \leq \min(B,L,5000,A),
+\]
+where $B$ is task budget, $L$ shopper limit, and $A$ approved maximum, in USD cents. The 5000-cent ceiling is independent of shopper configuration. Taxes and delivery are not modeled; the basket total is the complete modeled transaction.
+
+Creation occurs in one transaction under a task lock. A unique order.task\_id constraint enforces one order per task. Owner-scoped retry keys associate a request fingerprint with the canonical result. Repeating the same approved purchase returns its existing order; changed arguments conflict. PostgreSQL provides the concurrent semantics tested here. Returning an already committed result is recovery, not another purchase. Real external payment execution would additionally require compatible provider idempotency or durable reconciliation/outbox logic~\cite{stripe}; a local database transaction alone does not supply that guarantee.
+
+\subsection{Visible recovery}
+During interpretation, the UI shows saved processing state; refresh/history resumes via authenticated getTask. If a replica disappears, the existing 120-second processing deadline produces a retry-original action on the same task. A survivor can interpret the saved request. This is bounded retry, not instant migration of in-flight inference. Revision checks prevent a late worker from overwriting newer work.
+
+An uncertain purchase exposes safe retry/reload controls. Reload/history retrieves canonical status without approving again, and completed orders have a separate confirmation screen. Expired offers are disabled on reload; revising generates fresh choices that require new consent.
+
+\section{Catalog and shopping scope}
+The fresh seed contains 13,341 active listings across 14 normalized categories: 13,229 selected historical retail records from PromptCloud's Walmart Product Data 2019 snapshot~\cite{kaggle}, 96 dated USDA produce-price observations~\cite{usda}, and 16 UCI retail product records~\cite{uci}. The retail publisher declares CC0. UCI historical GBP prices use a disclosed illustrative USD conversion, not verified current USD prices. Source links, import decisions, attribution, and hashes accompany the artifact. This independent prototype has no Walmart stock connection.
+
+Review displays source names, package descriptions, listing counts, and prices. Whole listings are rounded up when a valid capacity is available. A count plus size may not establish whether weight is per item or for the whole listing. The importer withholds ambiguous inferred totals, shows ``total unspecified,'' and does not use unknown capacity for weight/volume fulfillment. Package-count requests remain possible under policy.
+
+A final audit fixed a reproduced long-title selection failure: a shortcut truncated a word, making a visible \$10.99 adapter unfulfillable. Whole-word truncation now resolves that actual listing. A second fix removed unsupported capacity inferences: 228 metadata rows changed, 225 now disclose uncertainty, and IDs/names/prices/categories stayed unchanged. The source archive was redownloaded and matched recorded SHA-256. These corrections do not certify every source description or make historical prices current.
+
+\section{Evaluation}
+\subsection{Setup and finite workloads}
+Evaluation ran on macOS/ARM64 Docker Desktop with 10 virtual CPUs and approximately 8 GiB memory. The final model is Qwen2.5:3B (approximately 1.9 GB). Machine-readable \path{docs/readiness-*.json}, regression tests, commands, and browser evidence accompany the artifact. Results are local correctness/recovery exercises, not production capacity measurements.
+
+A source snapshot was locally committed and cloned without hardlinks, with no host virtual environment, node\_modules, runtime database, or model weights. An uncached application build and fresh PostgreSQL/model volumes installed dependencies, seeded the catalog, configured Keycloak, downloaded the model, and made both replicas healthy. Real OAuth browser login and purchase passed. This validates that snapshot on this architecture, not a hosted deployment or fully offline install.
+
+\begin{table}[t]
+\caption{Final recorded local checks.}
+\centering\small
+\begin{tabular}{p{0.55\columnwidth}p{0.34\columnwidth}}
+\toprule Check & Outcome\\\midrule
+Full Python regressions &137/137 on each database\\
+Frontend regressions &2/2 passed\\
+Representative shopping requests &8/8 expected outcomes\\
+Foreign operations, four states &15/15 denied\\
+Concurrent approved submissions &16 requests, one order\\
+Clarification replay &12 replays, no duplicate application\\
+Fresh seeded catalog &13,341 listings, 14 categories\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+SQLite tests took 45.16 s; isolated-schema PostgreSQL tests took 65.00 s. SQLite is not substituted for the concurrent PostgreSQL evidence. TypeScript/Vite/Docker builds passed. Live OAuth/NLIP checks rejected foreign task/payment references, missing/insufficient approval, stale offers, a forged total, and plain-language purchase attempts. Foreign operations covered clarifying, awaiting-approval, declined, and ordered states: owner state remained unchanged, history was filtered, denied replies disclosed no private task data, and private APIs used no-store headers.
+
+\subsection{Browser replica switch and response loss}
+The fresh-install browser task requested shampoo/conditioner under \$20 on A. After A stopped, refresh of the same URL and replies on B retained list/budget. The shopper chose hair conditioner and reviewed LOreal shampoo \$3.42 plus conditioner \$5.45: total \$8.87. Shared turns recorded revision 1 on A, revisions 2--4 on B.
+
+Only this disposable task's offers were expired directly in PostgreSQL. Purchase was rejected; reload disabled expired choices and explained revision. Revising that task produced fresh offers with no selection/consent. A new explicit approval then placed the \$8.87 order on B.
+
+A test-only proxy between buyer and HAProxy dropped the first successful placeOrder response after commit. The UI showed uncertainty and safe retry/reload controls. Refresh recovered \texttt{ORD-2F3430474EF4} without new approval; history reopened the same confirmation. The proxy's observed committed ID matched the browser. Independent PostgreSQL queries found exactly one task and one order, totaling 887 cents. This is application-response loss, not a guarantee for arbitrary partitions or real payment execution.
+
+\subsection{Interpretation failure and catalog use}
+A separate real-model request asked for fruit for three people's lunches under \$13.37. PostgreSQL confirmed processing state, saved text/budget, one initial user turn, and zero orders before B was SIGKILLed. The original HTTP request returned 502. A reopened that task through the same endpoint and exposed retry-original after the real 120-second deadline. Retry yielded three offers, still requiring approval. PostgreSQL retained one task, one original user turn, budget 1337, and zero orders. The recovery stopwatch measured 119.76 s after reservation; integer task age reached 120. No artificial inference delay or timestamp edits were used.
+
+Live catalog searches found bath towels 2, shampoo 106, toothpaste 67, rice 113, and laundry detergent 40 listings. Eight mixed-category, ambiguous, unavailable, or supported requests matched expected outcomes. An over-budget grape/bath-towel basket kept list/budget; a different-product alternative required explicit selection. Twenty authenticated catalog queries measured p50 30.91 ms and p95 56.47 ms. These are catalog HTTP timings, not model inference or end-to-end shopper latency. Historical performance files retain their original configurations; no speedup or exhaustive language coverage is claimed.
+
+\section{Reproducibility and limitations}
+The artifact is available at \url{https://github.com/seoeunjungg/safeose-shopping}. The MIT artifact contains Compose, dependency pins, source data/provenance, synthetic accounts, tests, and reproduction scripts. Reviewers run \texttt{docker compose up -d --build}, visit \url{http://localhost:8000}, and use documented demo credentials. Initial setup requires Internet/download time; approximately 8 GiB Docker memory is recommended. Runtime databases/model weights are excluded. Ports 8000/8001/8080/8404 must be free, and localhost must match OAuth redirects. Buyer restarts sign sessions out; owned tasks remain recoverable after login.
+
+A concise demo uses fast shampoo/conditioner clarification, stops its initial replica, refreshes the same task, and approves on the survivor. The 120-second model recovery is separate evidence.
+
+Limitations include one host, a shared database/model, finite language coverage, no production capacity study, no tamper-evident audit log, and no cross-agent delegation chain. Ordinary database logs are not cryptographic accountability. Instant token revocation, independently developed-agent interoperability, full ECMA-434 conformance, alternate architectures, and public hosting are unverified. Hosting needs TLS/origins/OAuth redirects, production identity/secrets, durable storage/backups/migrations, and shared buyer sessions if that service is replicated. General prompt-injection defense is outside the evaluated scope. Authenticated client/consent actions are trusted; human intent is not cryptographically proved.
+
+Within these boundaries, the evidence supports secure continuation of one owned shopping task across replicas, current-offer approval, and transactional mock-order uniqueness. The result is a concrete NLIP security/recovery boundary with reproducible failure evidence and explicit deployment limits.
+
+\begin{thebibliography}{9}
+\bibitem{safeose} SafeOSE. Open-Source AI Security Hackathon. 2026. \url{https://safe-ose.github.io/hackathons.html}. Accessed December 4, 2026.
+\bibitem{nlip} NLIP Project. NLIP SDK/server implementations. \url{https://github.com/nlip-project}. Installed nlip-sdk/nlip-server 0.1.3.
+\bibitem{ecma} Ecma International. ECMA-430: Natural Language Interaction Protocol. First edition, December 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-430/}.
+\bibitem{stripe} Stripe. Idempotent requests. \url{https://docs.stripe.com/api/idempotent_requests}. Retry context; no Stripe integration.
+\bibitem{kaggle} PromptCloud. Walmart Product Data 2019, version 1. Kaggle. \url{https://www.kaggle.com/datasets/promptcloud/walmart-product-data-2019}. Publisher-declared CC0; selected source rows/provenance bundled.
+\bibitem{usda} USDA AMS. Market News: Retail reports. \url{https://www.ams.usda.gov/market-news/retail}. November 20, 2026 observations; source report/hash bundled.
+\bibitem{uci} Daqing Chen. Online Retail. UCI Machine Learning Repository, 2015. DOI:10.24432/C5BW33. Product-only selection; illustrative currency conversion documented.
+\end{thebibliography}
+\end{document}

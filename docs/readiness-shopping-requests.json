@@ -1,0 +1,346 @@
+{
+  "recordedAt": "2026-12-03T01:56:36.573855+00:00",
+  "passed": 8,
+  "total": 8,
+  "cases": [
+    {
+      "request": "Could you please get 1 packet of grape, 1 packet of bath towel?",
+      "expected": "awaiting_approval",
+      "expectedItemCount": 2,
+      "expectedItems": [
+        [
+          "grape",
+          1,
+          "packages"
+        ],
+        [
+          "bath towel",
+          1,
+          "packages"
+        ]
+      ],
+      "status": 200,
+      "actual": "awaiting_approval",
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grape",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "bath towel",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": "I found matching baskets. Review the exact products, package sizes and total before approving. You can also change your list below.",
+        "suggestions": [],
+        "alternatives": []
+      },
+      "offers": [
+        [
+          "Grapes \u00b7 Black Seedless",
+          "Creative Bath Products Belle Sculpted Cotton Jacquard Bath Towel 53L 27W"
+        ],
+        [
+          "Grapes \u00b7 White Seedless Type",
+          "Creative Bath Products Belle Sculpted Cotton Jacquard Bath Towel 53L 27W"
+        ],
+        [
+          "Grapes \u00b7 White Seedless Type",
+          "Peach & Oak, Single, Multi-stripe Bath Towel - 27\" x 52\""
+        ]
+      ]
+    },
+    {
+      "request": "500 g of grapes and 1 packet of bath towel under $25",
+      "expected": "awaiting_approval",
+      "expectedItemCount": 2,
+      "expectedItems": [
+        [
+          "grapes",
+          500,
+          "grams"
+        ],
+        [
+          "bath towel",
+          1,
+          "packages"
+        ]
+      ],
+      "status": 200,
+      "actual": "awaiting_approval",
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grapes",
+            "amount": 500.0,
+            "unit": "grams",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "bath towel",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2500,
+        "question": "I found matching baskets. Review the exact products, package sizes and total before approving. You can also change your list below.",
+        "suggestions": [],
+        "alternatives": []
+      },
+      "offers": [
+        [
+          "Grapes \u00b7 Black Seedless",
+          "Creative Bath Products Belle Sculpted Cotton Jacquard Bath Towel 53L 27W"
+        ],
+        [
+          "Grapes \u00b7 White Seedless Type",
+          "Creative Bath Products Belle Sculpted Cotton Jacquard Bath Towel 53L 27W"
+        ],
+        [
+          "Grapes \u00b7 Red Seedless",
+          "Creative Bath Products Belle Sculpted Cotton Jacquard Bath Towel 53L 27W"
+        ]
+      ]
+    },
+    {
+      "request": "2 tubes of toothpaste and 1 bottle of shampoo under $20",
+      "expected": "awaiting_approval",
+      "expectedItemCount": 2,
+      "expectedItems": [
+        [
+          "toothpaste",
+          2,
+          "packages"
+        ],
+        [
+          "shampoo",
+          1,
+          "packages"
+        ]
+      ],
+      "status": 200,
+      "actual": "awaiting_approval",
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "toothpaste",
+            "amount": 2.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "shampoo",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2000,
+        "question": "I found matching baskets. Review the exact products, package sizes and total before approving. You can also change your list below.",
+        "suggestions": [],
+        "alternatives": []
+      },
+      "offers": [
+        [
+          "Arm & Hammer PeroxiCare Deep Clean Toothpaste, 6 oz.",
+          "TruKid Truly Natural Silly Shampoo, 8oz"
+        ],
+        [
+          "Colgate 2-in-1 Kids Toothpaste & Anticavity Mouthwash, Watermelon Burst, 4.6 ounces",
+          "Belcam Bath Therapy Escape Maui Coconut 3-in-1 Body Wash, Bubble Bath and Shampoo, 32 fl oz"
+        ],
+        [
+          "Hello Naturally Whitening Fluoride Toothpaste, Vegan & SLS Free, Farm Grown Mint With Tea Tree Oil & Coconut Oil 4.7oz",
+          "LOreal Paris Elvive Extraordinary Oil Curls Shampoo, 12.6 fl. oz."
+        ]
+      ]
+    },
+    {
+      "request": "1 packet of Dove shampoo",
+      "expected": "awaiting_approval",
+      "expectedItemCount": 1,
+      "expectedItems": [
+        [
+          "dove shampoo",
+          1,
+          "packages"
+        ]
+      ],
+      "status": 200,
+      "actual": "awaiting_approval",
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "dove shampoo",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": "I found matching baskets. Review the exact products, package sizes and total before approving. You can also change your list below.",
+        "suggestions": [],
+        "alternatives": []
+      },
+      "offers": [
+        [
+          "Dove Men+Care Dermacare Scalp 2 in 1 Shampoo & Conditioner Dandruff Defense 20.4 oz"
+        ]
+      ]
+    },
+    {
+      "request": "1 unit of grapes and 1 packet of rice",
+      "expected": "clarifying",
+      "expectedItemCount": 2,
+      "expectedItems": [
+        [
+          "grapes",
+          1,
+          "units"
+        ],
+        [
+          "rice",
+          1,
+          "packages"
+        ]
+      ],
+      "status": 200,
+      "actual": "clarifying",
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grapes",
+            "amount": 1.0,
+            "unit": "units",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "rice",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": "For grapes, do you mean 1 serving, a weight, or whole packages? Individual produce pieces are not priced separately. I have kept the rest of your list.",
+        "suggestions": [
+          "Use 1 serving of grapes",
+          "Use 1 package of grapes"
+        ],
+        "alternatives": []
+      },
+      "offers": []
+    },
+    {
+      "request": "1 package of nonexistent unicorn widget",
+      "expected": "clarifying",
+      "expectedItemCount": 1,
+      "expectedItems": [
+        [
+          "nonexistent unicorn widget",
+          1,
+          "packages"
+        ]
+      ],
+      "status": 200,
+      "actual": "clarifying",
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "nonexistent unicorn widget",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": "No matching nonexistent unicorn widget is available with those units/preferences. Try a listed package/count or supported weight; organic/seasonal applies only where sourced. Your list is saved. You can change the quantity or explicitly choose a different product.",
+        "suggestions": [],
+        "alternatives": []
+      },
+      "offers": []
+    },
+    {
+      "request": "1.5 packets of bath towel",
+      "expected": "rejected",
+      "expectedItemCount": null,
+      "expectedItems": [],
+      "status": 422,
+      "actual": "rejected",
+      "passed": true,
+      "draft": null,
+      "offers": []
+    },
+    {
+      "request": "1 package of grape juice",
+      "expected": "awaiting_approval",
+      "expectedItemCount": 1,
+      "expectedItems": [
+        [
+          "grape juice",
+          1,
+          "packages"
+        ]
+      ],
+      "status": 200,
+      "actual": "awaiting_approval",
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grape juice",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": "I found matching baskets. Review the exact products, package sizes and total before approving. You can also change your list below.",
+        "suggestions": [],
+        "alternatives": []
+      },
+      "offers": [
+        [
+          "Product of Ocean Spray Cran Grape Juice, 2 pk./96 oz."
+        ],
+        [
+          "(40 Boxes) Apple & Eve Organics, Grape Juice, 6.75 fl oz"
+        ],
+        [
+          "Kedem Concord Grape Juice, 22 fl oz, (Pack of 12)"
+        ]
+      ]
+    }
+  ]
+}

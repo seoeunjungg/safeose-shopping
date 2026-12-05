@@ -1,0 +1,12 @@
+{
+  "taskId": "task_d33f4ac61438406d92b6972f7ee1ee16",
+  "orderId": "ORD-30E52CEE053C",
+  "replica": "A",
+  "postgres": {
+    "count": 1,
+    "orderId": "ORD-30E52CEE053C"
+  },
+  "recoveredByReplica": "B",
+  "refreshedBeforeRetry": true,
+  "approvalRepeated": false
+}

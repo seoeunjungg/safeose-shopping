@@ -1,0 +1,36 @@
+{
+  "recordedAt": "2026-11-29T01:26:22.648821+00:00",
+  "authentication": "Keycloak authorization code + PKCE",
+  "results": [
+    {
+      "state": "clarifying",
+      "foreignOperationsRejected": 3,
+      "ownerStateUnchanged": true,
+      "hiddenFromForeignHistory": true,
+      "deniedResponsesContainNoPrivateTaskData": true
+    },
+    {
+      "state": "awaiting_approval",
+      "foreignOperationsRejected": 4,
+      "ownerStateUnchanged": true,
+      "hiddenFromForeignHistory": true,
+      "deniedResponsesContainNoPrivateTaskData": true
+    },
+    {
+      "state": "declined",
+      "foreignOperationsRejected": 4,
+      "ownerStateUnchanged": true,
+      "hiddenFromForeignHistory": true,
+      "deniedResponsesContainNoPrivateTaskData": true
+    },
+    {
+      "state": "ordered",
+      "foreignOperationsRejected": 4,
+      "ownerStateUnchanged": true,
+      "hiddenFromForeignHistory": true,
+      "deniedResponsesContainNoPrivateTaskData": true
+    }
+  ],
+  "privateResponsesNoStore": true,
+  "limits": "Local app, synthetic Alice/Bob, historical catalog, one mock order. No real payment."
+}

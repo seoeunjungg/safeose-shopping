@@ -1,0 +1,12 @@
+{
+  "mode": "live-local-preview",
+  "database": "SQLite",
+  "authentication": "signed local fixture; not OAuth",
+  "uiStaticHTML": 200,
+  "offerCount": 3,
+  "replica": "A",
+  "mockOrder": "ORD-7CED67637231",
+  "sameOrderOnRetry": true,
+  "otherShopperRejected": 404,
+  "elapsedSeconds": 0.104
+}

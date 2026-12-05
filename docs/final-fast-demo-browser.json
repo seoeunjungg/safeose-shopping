@@ -1,0 +1,28 @@
+{
+  "taskId": "task_c316c860583b1ea980e32aee447785e2",
+  "initialReplica": "A",
+  "stoppedReplica": "A",
+  "continuedByReplica": "B",
+  "orderId": "ORD-DD2EC81AFEB3",
+  "totalCents": 887,
+  "confirmedFromHistory": true,
+  "elapsedSeconds": 86,
+  "postgres": {
+    "taskCount": 1,
+    "orderCount": 1,
+    "orderId": "ORD-DD2EC81AFEB3",
+    "totalCents": 887,
+    "createdByReplica": "B",
+    "budgetCents": 2000,
+    "status": "ordered",
+    "revision": 3,
+    "turnReplicas": [
+      "A",
+      "A",
+      "B",
+      "B",
+      "B",
+      "B"
+    ]
+  }
+}

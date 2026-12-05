@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-11-29T01:25:35.484713+00:00",
+  "results": [
+    {
+      "prompt": "1 packet of grape, 1 packet of bath towel",
+      "requestMs": [
+        54.46,
+        56.95,
+        37.27
+      ],
+      "medianMs": 54.46
+    },
+    {
+      "prompt": "Can you find 1 packet of grape and 1 packet of bath towel?",
+      "requestMs": [
+        30.68,
+        34.33,
+        30.6
+      ],
+      "medianMs": 30.68
+    },
+    {
+      "prompt": "Could you please get 1 packet of grape, 1 packet of bath towel?",
+      "requestMs": [
+        26.67,
+        27.71,
+        28.03
+      ],
+      "medianMs": 27.71
+    },
+    {
+      "prompt": "I would like to buy 1 packet of grape and 1 packet of bath towel.",
+      "requestMs": [
+        28.45,
+        28.0,
+        26.72
+      ],
+      "medianMs": 28.0
+    }
+  ],
+  "limits": "Local sequential HTTP/OAuth/NLIP draft requests. No purchases; not a load benchmark. Model-free parser verified separately by regression tests."
+}

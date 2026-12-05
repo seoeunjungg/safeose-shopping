@@ -1,0 +1,71 @@
+{
+  "purchase": {
+    "taskId": "task_7cff29371cd26c1b1c566e94b1fd50de",
+    "status": "ordered",
+    "revision": 4,
+    "budgetCents": 900,
+    "items": [
+      {
+        "query": "shampoo",
+        "amount": 1.0,
+        "unit": "packages",
+        "organic": false,
+        "seasonal": false
+      },
+      {
+        "query": "hair conditioner",
+        "amount": 1.0,
+        "unit": "packages",
+        "organic": false,
+        "seasonal": false
+      }
+    ],
+    "orderCount": 1,
+    "orderId": "ORD-D7F70B6C38FB",
+    "initialUserTurns": 1
+  },
+  "model": {
+    "taskId": "task_954f961cd068fff23406e67bc0739075",
+    "status": "awaiting_approval",
+    "revision": 1,
+    "budgetCents": 1200,
+    "items": [
+      {
+        "query": "fruit",
+        "amount": 3.0,
+        "unit": "servings",
+        "organic": false,
+        "seasonal": false
+      }
+    ],
+    "orderCount": 0,
+    "orderId": null,
+    "initialUserTurns": 1,
+    "sameTextTaskCount": 1
+  },
+  "budget": {
+    "taskId": "task_475b511506ee030b3356346a09d87d86",
+    "status": "awaiting_approval",
+    "revision": 2,
+    "budgetCents": 1000,
+    "items": [
+      {
+        "query": "grapes",
+        "amount": 1.0,
+        "unit": "servings",
+        "organic": false,
+        "seasonal": false
+      },
+      {
+        "query": "red tea towel classic design",
+        "amount": 1.0,
+        "unit": "packages",
+        "organic": false,
+        "seasonal": false
+      }
+    ],
+    "orderCount": 0,
+    "orderId": null,
+    "initialUserTurns": 1
+  }
+}

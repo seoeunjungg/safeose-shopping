@@ -1,0 +1,31 @@
+{
+  "dataset": "promptcloud/walmart-product-data-2019",
+  "url": "https://www.kaggle.com/datasets/promptcloud/walmart-product-data-2019",
+  "downloadURL": "https://www.kaggle.com/api/v1/datasets/download/promptcloud/walmart-product-data-2019",
+  "publisherDeclaredLicense": "CC0: Public Domain",
+  "snapshot": "December 2019",
+  "archiveSha256": "7193baa25a0e1589ac8a5f1f4e388a1008061bd97696066c03aaaeb21b2aee5b",
+  "catalogSha256": "0d941d16049a60fd2bff96f87fff82141615c38a50cb092bcefb37205e3d75d2",
+  "imported": 13229,
+  "inputRows": 30000,
+  "excludedByFilters": 16771,
+  "duplicatesConsolidated": 0,
+  "categories": {
+    "Arts Crafts & Sewing": 8,
+    "Baby": 2538,
+    "Beauty": 772,
+    "Books": 13,
+    "Clothing": 362,
+    "Electronics": 54,
+    "Food": 3680,
+    "Home": 455,
+    "Household Essentials": 1800,
+    "Party & Occasions": 66,
+    "Personal Care": 2190,
+    "Pets": 68,
+    "Premium Beauty": 398,
+    "Toys": 825
+  },
+  "selection": "Everyday categories, positive finite sale price, source-available rows, latest row per product URL. No customer or location fields retained.",
+  "limitations": "Historical source data, not live stock. Package capacities parsed from titles; unknown dimensions stay unknown. Mock order execution."
+}

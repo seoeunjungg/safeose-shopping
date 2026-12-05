@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-12-03T01:35:37.190826+00:00",
+  "taskId": "task_3ceaff8043e78c55a27ab4d16748fb0a",
+  "request": "I am packing lunches for three people; please find fruit for each of them under $13.37.",
+  "failedReplica": "A",
+  "survivingReplica": "B",
+  "savedBeforeStop": {
+    "taskId": "task_3ceaff8043e78c55a27ab4d16748fb0a",
+    "status": "processing",
+    "request": "I am packing lunches for three people; please find fruit for each of them under $13.37.",
+    "budgetCents": 1337,
+    "ageSeconds": 1,
+    "firstReplica": "A",
+    "revision": 1,
+    "taskCount": 1,
+    "originalUserTurns": 1,
+    "orderCount": 0
+  },
+  "originalHttpOutcome": 502,
+  "recoverySeconds": 120.73,
+  "recovery": "Existing 120-second interrupted-interpretation retry; original request sent as continueShopping on same task.",
+  "offerCount": 3,
+  "approvalRequired": true,
+  "postgres": {
+    "taskId": "task_3ceaff8043e78c55a27ab4d16748fb0a",
+    "status": "awaiting_approval",
+    "request": "I am packing lunches for three people; please find fruit for each of them under $13.37.",
+    "budgetCents": 1337,
+    "ageSeconds": 132,
+    "firstReplica": "A",
+    "revision": 3,
+    "taskCount": 1,
+    "originalUserTurns": 1,
+    "orderCount": 0
+  },
+  "mockOnly": true
+}

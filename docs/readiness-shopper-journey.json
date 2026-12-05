@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-03T01:56:37.643321+00:00",
+  "taskId": "task_e2a25919ce8925d5e481add6819813b0",
+  "orderId": "ORD-FA2B6D55237B",
+  "initialFastRequestMs": 21.37,
+  "conditionerTypeExplicit": true,
+  "staleApprovalRejected": true,
+  "wrongOwnerRejected": true,
+  "repeatInitialSubmissionResumedOrder": true,
+  "postgres": {
+    "orders": 1,
+    "tasks": 1
+  },
+  "overBudgetTask": "task_1d6e94e1d45c200ac77087101e1ba4b3",
+  "explicitAlternativePreservedOtherItemAndBudget": true,
+  "mock": true
+}

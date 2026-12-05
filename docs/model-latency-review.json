@@ -1,0 +1,48 @@
+{
+  "recordedAt": "2026-11-29T01:23:56.590840+00:00",
+  "model": "qwen2.5:3b",
+  "samples": [
+    {
+      "condition": "cold model load",
+      "plannerMs": 21104.11,
+      "error": null,
+      "model": {
+        "wallMs": 21095.02,
+        "load_duration": 7953060212,
+        "prompt_eval_duration": 2766770000,
+        "eval_duration": 10352831000,
+        "eval_count": 125
+      }
+    },
+    {
+      "condition": "warm model",
+      "plannerMs": 12178.29,
+      "error": null,
+      "model": {
+        "wallMs": 12175.52,
+        "load_duration": 1494708,
+        "prompt_eval_duration": 42801000,
+        "eval_duration": 12111578000,
+        "eval_count": 166
+      }
+    },
+    {
+      "condition": "warm model",
+      "plannerMs": 14640.14,
+      "error": null,
+      "model": {
+        "wallMs": 14637.39,
+        "load_duration": 2170209,
+        "prompt_eval_duration": 34287000,
+        "eval_duration": 14582424000,
+        "eval_count": 166
+      }
+    }
+  ],
+  "boundary": "Planner only inside Docker; three verified Ollama calls; excludes OAuth, HTTP/NLIP, DB and UI. Model explicitly unloaded before first sample. No concurrency.",
+  "earlierProbe": {
+    "result": "interpreter_unavailable",
+    "configuredHttpTimeoutSeconds": 75,
+    "context": "Initial cold probe ran while other test/build activity was in progress; no exact elapsed sample was saved."
+  }
+}

@@ -1,0 +1,18 @@
+[
+ {"id":"apples-organic","name":"Organic apples","kind":"apples","package":"3 apples · 450 g","servings":3,"organic":true,"seasonal":true,"price_cents":600},
+ {"id":"strawberries-organic","name":"Organic strawberries","kind":"strawberries","package":"450 g punnet","servings":3,"organic":true,"seasonal":false,"price_cents":900},
+ {"id":"pears-organic","name":"Organic pears","kind":"pears","package":"3 pears · 450 g","servings":3,"organic":true,"seasonal":true,"price_cents":750},
+ {"id":"oranges-organic","name":"Organic oranges","kind":"oranges","package":"3 oranges · 450 g","servings":3,"organic":true,"seasonal":true,"price_cents":800},
+ {"id":"bananas-organic","name":"Organic bananas","kind":"bananas","package":"3 bananas · 450 g","servings":3,"organic":true,"seasonal":false,"price_cents":450},
+ {"id":"blueberries-organic","name":"Organic blueberries","kind":"blueberries","package":"300 g punnet","servings":2,"organic":true,"seasonal":false,"price_cents":700},
+ {"id":"grapes-organic","name":"Organic grapes","kind":"grapes","package":"600 g bag","servings":4,"organic":true,"seasonal":false,"price_cents":1000},
+ {"id":"kiwi-organic","name":"Organic kiwi","kind":"kiwi","package":"3 kiwi · 300 g","servings":2,"organic":true,"seasonal":true,"price_cents":650},
+ {"id":"apples-standard","name":"Apples","kind":"apples","package":"3 apples · 450 g","servings":3,"organic":false,"seasonal":true,"price_cents":400},
+ {"id":"strawberries-standard","name":"Strawberries","kind":"strawberries","package":"450 g punnet","servings":3,"organic":false,"seasonal":false,"price_cents":600},
+ {"id":"pears-standard","name":"Pears","kind":"pears","package":"3 pears · 450 g","servings":3,"organic":false,"seasonal":true,"price_cents":500},
+ {"id":"oranges-standard","name":"Oranges","kind":"oranges","package":"3 oranges · 450 g","servings":3,"organic":false,"seasonal":true,"price_cents":550},
+ {"id":"bananas-standard","name":"Bananas","kind":"bananas","package":"3 bananas · 450 g","servings":3,"organic":false,"seasonal":false,"price_cents":300},
+ {"id":"blueberries-standard","name":"Blueberries","kind":"blueberries","package":"300 g punnet","servings":2,"organic":false,"seasonal":false,"price_cents":500},
+ {"id":"grapes-standard","name":"Grapes","kind":"grapes","package":"600 g bag","servings":4,"organic":false,"seasonal":false,"price_cents":750},
+ {"id":"kiwi-standard","name":"Kiwi","kind":"kiwi","package":"3 kiwi · 300 g","servings":2,"organic":false,"seasonal":true,"price_cents":450}
+]

@@ -1,0 +1,71 @@
+{
+  "project": "safeose-clean-50bd6e2c",
+  "checkout": "/var/folders/z_/y2yywk6s2_x_zpkqd3dg1g1c0000gn/T/safeose-readiness-oxvn8i62/checkout",
+  "snapshot": "/var/folders/z_/y2yywk6s2_x_zpkqd3dg1g1c0000gn/T/safeose-readiness-oxvn8i62/snapshot/safeose-shopping",
+  "originalCounts": {
+    "tasks": 490,
+    "orders": 218
+  },
+  "freshSeed": {
+    "catalogListings": 13341,
+    "categories": {
+      "Electronics": 54,
+      "Party & Occasions": 66,
+      "Books": 13,
+      "Clothing": 362,
+      "Toys": 825,
+      "Arts Crafts & Sewing": 8,
+      "Household Essentials": 1807,
+      "Food": 3776,
+      "Home": 455,
+      "Premium Beauty": 398,
+      "Pets": 68,
+      "Personal Care": 2199,
+      "Baby": 2538,
+      "Beauty": 772
+    },
+    "initialTasks": 0,
+    "initialOrders": 0,
+    "nlipSdk": "0.1.3",
+    "nlipServer": "0.1.3",
+    "sdkMessageFields": [
+      "messagetype",
+      "format",
+      "subformat",
+      "content",
+      "label",
+      "submessages"
+    ]
+  },
+  "gitStatusAfterBuild": "",
+  "modelList": "NAME          ID              SIZE      MODIFIED       \nqwen2.5:3b    357c53fb659c    1.9 GB    38 seconds ago",
+  "recordedAt": "2026-12-03T02:08:35.959156+00:00",
+  "source": "Packaged working snapshot committed locally and cloned with --no-hardlinks; not a published remote repository",
+  "build": "docker compose -p safeose-clean-50bd6e2c build --no-cache buyer",
+  "start": "docker compose -p safeose-clean-50bd6e2c up -d --build",
+  "hostCachesAbsent": [
+    ".venv",
+    "node_modules",
+    "runtime databases",
+    "model weights"
+  ],
+  "freshVolumes": true,
+  "noCacheBuildPassed": true,
+  "oauthBrowserLoginPassed": true,
+  "mockOrder": "ORD-2F3430474EF4",
+  "cleanup": "Disposable test containers/volumes/proxy/network removed; original Compose stack restored",
+  "restoredCounts": {
+    "tasks": 490,
+    "orders": 218
+  },
+  "restoredReplicas": [
+    "A healthy",
+    "B healthy"
+  ],
+  "architecture": "macOS Docker ARM64",
+  "limits": [
+    "No published repository clone verified",
+    "No offline startup or alternate architecture verification",
+    "No hosted deployment verification"
+  ]
+}

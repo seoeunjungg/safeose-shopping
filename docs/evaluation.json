@@ -1,0 +1,85 @@
+{
+  "recordedAt": "2026-11-24T16:43:11.235923+00:00",
+  "stack": "Keycloak OAuth + HAProxy + two replicas + PostgreSQL",
+  "system": {
+    "auth": "keycloak",
+    "database": "PostgreSQL",
+    "balanced": true,
+    "replicas": [
+      {
+        "id": "A",
+        "healthy": true
+      },
+      {
+        "id": "B",
+        "healthy": true
+      }
+    ],
+    "catalog": "market",
+    "interpreter": "ollama"
+  },
+  "catalogSource": "USDA AMS report 2026-11-20; real national advertised-price averages",
+  "authFlow": "Authorization code with PKCE; access token carried inside NLIP",
+  "wrongShopperRejected": true,
+  "tamperedTokenRejected": true,
+  "foreignPaymentRejected": true,
+  "missingApprovalRejected": true,
+  "failedReplica": "B",
+  "survivingReplica": "A",
+  "contextPreservedAfterSIGKILL": true,
+  "lostResponseRetrySameOrder": true,
+  "concurrentRequests": 16,
+  "distinctOrders": 1,
+  "failureScope": "One application container, not physical host or shared-database failure",
+  "singleReplica": {
+    "completedTasks": 12,
+    "clients": 3,
+    "warmupTasks": 8,
+    "durationSeconds": 15.869,
+    "tasksPerSecond": 0.76,
+    "p50TaskMs": 3775.38,
+    "p95TaskMs": 4100.57,
+    "taskLatenciesMs": [
+      1186.64,
+      2430.01,
+      3605.23,
+      3607.57,
+      3618.53,
+      3751.95,
+      3798.8,
+      3925.7,
+      4042.63,
+      4092.85,
+      4100.57,
+      4397.61
+    ],
+    "correctContexts": 12,
+    "crossReplicaTasks": 0
+  },
+  "twoReplicas": {
+    "completedTasks": 12,
+    "clients": 3,
+    "warmupTasks": 8,
+    "durationSeconds": 17.451,
+    "tasksPerSecond": 0.69,
+    "p50TaskMs": 4242.99,
+    "p95TaskMs": 4568.57,
+    "taskLatenciesMs": [
+      1672.49,
+      3043.76,
+      4031.71,
+      4178.24,
+      4231.41,
+      4234.01,
+      4251.97,
+      4345.55,
+      4461.94,
+      4500.26,
+      4568.57,
+      4702.7
+    ],
+    "correctContexts": 12,
+    "crossReplicaTasks": 10
+  },
+  "benchmarkLimits": "Small local workload; interpretation mode is recorded in system. Both replicas share one local model server and have more total app compute than the baseline. Not a production capacity benchmark."
+}

@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-12-03T02:08:35.958175+00:00",
+  "environment": "Disposable fresh-volume Compose checkout; real Keycloak browser login; mock execution",
+  "taskId": "task_1498c3eaef7991bdebd8e631596719d3",
+  "request": "I need shampoo and conditioner under $20",
+  "budgetCents": 2000,
+  "initialReplica": "A",
+  "continuedReplica": "B",
+  "initialReplicaStopped": true,
+  "sameTaskAfterRefresh": true,
+  "quantityClarification": "one bottle each",
+  "explicitTypeChoice": "hair conditioner",
+  "expiredOfferRejected": true,
+  "freshRevisionClearedApproval": true,
+  "lostResponseOrderId": "ORD-2F3430474EF4",
+  "recoveredOrderId": "ORD-2F3430474EF4",
+  "recoveredAfterRefresh": true,
+  "reopenedFromHistory": true,
+  "totalCents": 887,
+  "postgresTaskCount": 1,
+  "postgresOrderCount": 1,
+  "taskTurnReplicas": [
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "B",
+    "B"
+  ],
+  "screenshot": "readiness-browser-confirmation.jpg",
+  "catalogChecks": {
+    "longListingRequestFixed": {
+      "taskId": "task_0f1582a31224eef15043c77798d7076a",
+      "totalCents": 1099,
+      "orderCreated": false
+    },
+    "ambiguousPackageDisclosure": "24 items per listing \u00b7 source size 3 oz; total unspecified"
+  }
+}

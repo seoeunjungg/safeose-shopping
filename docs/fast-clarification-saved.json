@@ -1,0 +1,49 @@
+{
+  "recordedAt": "2026-11-30T02:07:45.289840+00:00",
+  "samples": [
+    {
+      "prompt": "Could you find some shampoo and conditioner for under twenty dollars?",
+      "ms": 64.7,
+      "replica": "A",
+      "savedTask": true,
+      "quantityNotGuessed": true
+    },
+    {
+      "prompt": "I want some toothpaste.",
+      "ms": 57.26,
+      "replica": "B",
+      "savedTask": true,
+      "quantityNotGuessed": true
+    },
+    {
+      "prompt": "Can you find rice and laundry detergent under $30?",
+      "ms": 34.28,
+      "replica": "A",
+      "savedTask": true,
+      "quantityNotGuessed": true
+    },
+    {
+      "prompt": "Could you find some shampoo and conditioner for under twenty dollars?",
+      "ms": 32.55,
+      "replica": "B",
+      "savedTask": true,
+      "quantityNotGuessed": true
+    },
+    {
+      "prompt": "I want some toothpaste.",
+      "ms": 26.47,
+      "replica": "A",
+      "savedTask": true,
+      "quantityNotGuessed": true
+    },
+    {
+      "prompt": "Can you find rice and laundry detergent under $30?",
+      "ms": 34.77,
+      "replica": "B",
+      "savedTask": true,
+      "quantityNotGuessed": true
+    }
+  ],
+  "savedBeforeInterpretation": true,
+  "boundary": "Six sequential OAuth/NLIP HTTP task-creation requests, excludes login and browser rendering. No concurrent tests/builds."
+}

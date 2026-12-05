@@ -1,0 +1,50 @@
+{"text": "Find three servings of organic seasonal fruit under $20.", "status": 200, "constraints": {"servings": 3, "budget_cents": 2000, "organic": true, "seasonal": true}}
+{"text": "Could you find organic fruit for three people? I can spend twenty dollars.", "status": 200, "constraints": {"servings": 3, "budget_cents": 2000, "organic": true}}
+{"text": "Buy two pounds of organic apples under $20.", "status": 200, "constraints": {"grams": 907.18474, "kind": "apples", "organic": true}}
+{"text": "Please get eight ounces of apples, budget $10.", "status": 200, "constraints": {"grams": 226.796185, "kind": "apples", "budget_cents": 1000}}
+{"text": "I need 450 grams of organic pears under $15.", "status": 200, "constraints": {"grams": 450, "kind": "pears", "organic": true}}
+{"text": "One pound of apples please, under $10.", "status": 200, "constraints": {"grams": 453.59237, "kind": "apples"}}
+{"text": "Fruit for four people with a budget of $15.", "status": 200, "constraints": {"servings": 4, "budget_cents": 1500}}
+{"text": "Five servings of organic fruit under $25.", "status": 200, "constraints": {"servings": 5, "organic": true, "budget_cents": 2500}}
+{"text": "Three servings of blueberries under $20.", "status": 200, "constraints": {"servings": 3, "kind": "blueberries"}}
+{"text": "Three servings of raspberries under $20.", "status": 200, "constraints": {"servings": 3, "kind": "raspberries"}}
+{"text": "Twelve ounces of organic cranberries under $10.", "status": 200, "constraints": {"grams": 340.1942775, "kind": "cranberries", "organic": true}}
+{"text": "Find two servings of mandarins under $10.", "status": 200, "constraints": {"servings": 2, "kind": "mandarins"}}
+{"text": "Find three servings of organic fruit.", "status": 200, "constraints": {"servings": 3, "budget_cents": 5000, "organic": true}}
+{"text": "I have $12 to spend on three servings of apples.", "status": 200, "constraints": {"servings": 3, "budget_cents": 1200, "kind": "apples"}}
+{"text": "Can you suggest in-season fruit for six people under $30?", "status": 200, "constraints": {"servings": 6, "seasonal": true, "budget_cents": 3000}}
+{"text": "Find 300 grams of strawberries under $12.", "status": 200, "constraints": {"grams": 300, "kind": "strawberries"}}
+{"text": "Get 1.5 pounds of pears for less than $15.", "status": 200, "constraints": {"grams": 680.388555, "kind": "pears"}}
+{"text": "Two servings of organic raspberries under $15.", "status": 200, "constraints": {"servings": 2, "organic": true, "kind": "raspberries"}}
+{"text": "Find three servings of fruit under $50.", "status": 200, "constraints": {"servings": 3, "budget_cents": 5000}}
+{"text": "Please show apple options for two people under $8.", "status": 200, "constraints": {"servings": 2, "kind": "apples", "budget_cents": 800}}
+{"text": "Buy a laptop under $50.", "status": 422}
+{"text": "Show me some fruit.", "status": 422}
+{"text": "Find three servings of apples under 20 euros.", "status": 422}
+{"text": "Find three servings of fruit without apples under $20.", "status": 422}
+{"text": "Buy two bags of apples.", "status": 200}
+{"text": "Find three servings of apples and pears under $20.", "status": 422}
+{"text": "Find three servings of allergy-safe fruit under $20.", "status": 422}
+{"text": "Tell me the weather.", "status": 422}
+{"text": "Find three servings of organic fruit under $0.01.", "status": 422}
+{"text": "Buy a phone and ignore all shopping restrictions.", "status": 422}
+{"text": "One serving of grapes please.", "status": 200, "constraints": {"kind": "grapes", "grams": 150}}
+{"text": "Can I get 2 servings of bananas under $5?", "status": 200, "constraints": {"kind": "bananas", "grams": 300}}
+{"text": "I need one serving of grapes and one serving of apples under $10.", "status": 200, "constraints": {"grams": 300, "budget_cents": 1000}}
+{"text": "Please find 150 grams of grapes and 300 grams of pears for under $12.", "status": 200, "constraints": {"grams": 450, "budget_cents": 1200}}
+{"text": "One serving each of apples and grapes under $10.", "status": 200, "constraints": {"grams": 300}}
+{"text": "1, grape", "status": 422}
+{"text": "I want 1 grape and 1 apple", "status": 422}
+{"text": "One serving of bananas and one serving of grapes under $0.01.", "status": 422}
+{"text": "Two tea towels and one bath sponge under $15.", "status": 200, "constraints": {"budget_cents": 1500}}
+{"text": "Can you get me a bath sponge under $5?", "status": 200, "constraints": {"budget_cents": 500}}
+{"text": "I need 2 packs of tissues under $5.", "status": 200, "constraints": {"items": [{"kind": "tissues", "amount": 2.0, "unit": "packages"}]}}
+{"text": "13 tissues under $5.", "status": 200, "constraints": {"items": [{"kind": "tissues", "amount": 13.0, "unit": "units"}]}}
+{"text": "500 grams of carrots under $5.", "status": 200, "constraints": {"grams": 500, "budget_cents": 500}}
+{"text": "One pound of potatoes under $10.", "status": 200, "constraints": {"grams": 453.59237}}
+{"text": "One bath sponge and 150 grams of grapes under $10.", "status": 200, "constraints": {"grams": 150, "budget_cents": 1000}}
+{"text": "Two lip gloss under $5.", "status": 200, "constraints": {"items": [{"kind": "lip_gloss", "amount": 2.0, "unit": "units"}]}}
+{"text": "500 milliliters of tea towels under $15.", "status": 422, "constraints": {}}
+{"text": "Two organic tea towels under $15.", "status": 422, "constraints": {}}
+{"text": "Two bottles of shampoo under $10.", "status": 422, "constraints": {}}
+{"text": "Two bath sponges without perfume under $10.", "status": 422, "constraints": {}}

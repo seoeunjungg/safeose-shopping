@@ -1,0 +1,11 @@
+{
+  "publisher": "USDA AMS",
+  "report": "Weekly Grocery Store Specialty Crops Feature Activity",
+  "reportDate": "2026-11-20",
+  "sourceURL": "https://www.ams.usda.gov/mnreports/fvwretail.pdf",
+  "retrievedDate": "2026-11-24",
+  "sha256": "94c28a99a20d0c7f3ee9083863481bcb551df2fb40a7107e33d2325d73ee734a",
+  "selectedRecords": 96,
+  "selection": "Explicit lb/oz bags/packages of fruit and vegetables plus per-lb grapes/bananas as app-defined 1 lb portions; current prices on pages 4\u20139,24.",
+  "notIncluded": "Live inventory, retailer SKUs, tax, shipping. Seasonality and servings are app assumptions."
+}

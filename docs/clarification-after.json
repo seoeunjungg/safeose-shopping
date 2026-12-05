@@ -1,0 +1,167 @@
+{
+  "recordedAt": "2026-11-29T03:35:39.170306+00:00",
+  "phase": "after",
+  "samples": [
+    {
+      "prompt": "Could you find some shampoo and conditioner for under twenty dollars?",
+      "repeat": 0,
+      "ms": 21.64,
+      "modelCalls": 0,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "shampoo",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "conditioner",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2000,
+        "question": ""
+      },
+      "error": null,
+      "model": null
+    },
+    {
+      "prompt": "I want some toothpaste.",
+      "repeat": 0,
+      "ms": 1.49,
+      "modelCalls": 0,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "toothpaste",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "model": null
+    },
+    {
+      "prompt": "Can you find rice and laundry detergent under $30?",
+      "repeat": 0,
+      "ms": 3.34,
+      "modelCalls": 0,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "rice",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "laundry detergent",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 3000,
+        "question": ""
+      },
+      "error": null,
+      "model": null
+    },
+    {
+      "prompt": "Could you find some shampoo and conditioner for under twenty dollars?",
+      "repeat": 1,
+      "ms": 1.6,
+      "modelCalls": 0,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "shampoo",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "conditioner",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2000,
+        "question": ""
+      },
+      "error": null,
+      "model": null
+    },
+    {
+      "prompt": "I want some toothpaste.",
+      "repeat": 1,
+      "ms": 0.71,
+      "modelCalls": 0,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "toothpaste",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "model": null
+    },
+    {
+      "prompt": "Can you find rice and laundry detergent under $30?",
+      "repeat": 1,
+      "ms": 1.92,
+      "modelCalls": 0,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "rice",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "laundry detergent",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 3000,
+        "question": ""
+      },
+      "error": null,
+      "model": null
+    }
+  ],
+  "boundary": "Conversation planner in Docker, same catalog/model/inputs, no concurrent tests or builds. Model explicitly unloaded before sample 1; later samples warm when inference occurs. Excludes OAuth/NLIP HTTP, offer creation, UI."
+}

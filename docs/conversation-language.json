@@ -1,0 +1,468 @@
+{
+  "model": "qwen2.5:3b",
+  "passed": 14,
+  "total": 14,
+  "cases": [
+    {
+      "case": {
+        "messages": [
+          "1 unit of grape, 1 packet of bath towel",
+          "one serving"
+        ],
+        "items": [
+          [
+            "grape",
+            1,
+            "servings"
+          ],
+          [
+            "bath towel",
+            1,
+            "packages"
+          ]
+        ]
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grape",
+            "amount": 1.0,
+            "unit": "servings",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "bath towel",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.003
+    },
+    {
+      "case": {
+        "messages": [
+          "I want 1 grape and 1 apple",
+          "one serving",
+          "one serving"
+        ],
+        "items": [
+          [
+            "grape",
+            1,
+            "servings"
+          ],
+          [
+            "apple",
+            1,
+            "servings"
+          ]
+        ]
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grape",
+            "amount": 1.0,
+            "unit": "servings",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "apple",
+            "amount": 1.0,
+            "unit": "servings",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.0
+    },
+    {
+      "case": {
+        "messages": [
+          "Could you find some shampoo and conditioner for under twenty dollars?",
+          "one bottle each"
+        ],
+        "items": [
+          [
+            "shampoo",
+            1,
+            "packages"
+          ],
+          [
+            "conditioner",
+            1,
+            "packages"
+          ]
+        ],
+        "budget": 2000
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "shampoo",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "conditioner",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2000,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 43.968
+    },
+    {
+      "case": {
+        "messages": [
+          "Fruit for three people, no more than $20."
+        ],
+        "items": [
+          [
+            "fruit",
+            3,
+            "servings"
+          ]
+        ],
+        "budget": 2000
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "fruit",
+            "amount": 3.0,
+            "unit": "servings",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2000,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 3.449
+    },
+    {
+      "case": {
+        "messages": [
+          "I want some toothpaste.",
+          "one tube"
+        ],
+        "items": [
+          [
+            "toothpaste",
+            1,
+            "packages"
+          ]
+        ]
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "toothpaste",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 1.968
+    },
+    {
+      "case": {
+        "messages": [
+          "Could you get two tubes of toothpaste and a bottle of shampoo, budget $15?"
+        ],
+        "items": [
+          [
+            "toothpaste",
+            2,
+            "packages"
+          ],
+          [
+            "shampoo",
+            1,
+            "packages"
+          ]
+        ],
+        "budget": 1500
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "toothpaste",
+            "amount": 2.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "shampoo",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 1500,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.0
+    },
+    {
+      "case": {
+        "messages": [
+          "1 unit of grape, 1 packet of bath towel",
+          "one serving please",
+          "replace bath towel with tea towels"
+        ],
+        "items": [
+          [
+            "grape",
+            1,
+            "servings"
+          ],
+          [
+            "tea towels",
+            1,
+            "packages"
+          ]
+        ]
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grape",
+            "amount": 1.0,
+            "unit": "servings",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "tea towels",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.0
+    },
+    {
+      "case": {
+        "messages": [
+          "one serving of grapes and one packet of bath towels under $50",
+          "set budget to $25"
+        ],
+        "budget": 2500,
+        "count": 2
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grapes",
+            "amount": 1.0,
+            "unit": "servings",
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "bath towels",
+            "amount": 1.0,
+            "unit": "packages",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2500,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.0
+    },
+    {
+      "case": {
+        "messages": [
+          "Please find 500 ml of Head and Shoulders shampoo under $25."
+        ],
+        "items": [
+          [
+            "head and shoulders shampoo",
+            500,
+            "milliliters"
+          ]
+        ],
+        "budget": 2500
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "head and shoulders shampoo",
+            "amount": 500.0,
+            "unit": "milliliters",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2500,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.0
+    },
+    {
+      "case": {
+        "messages": [
+          "one serving of grapes",
+          "add one bottle of shampoo",
+          "remove shampoo"
+        ],
+        "count": 1
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grapes",
+            "amount": 1.0,
+            "unit": "servings",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.0
+    },
+    {
+      "case": {
+        "messages": [
+          "1, grape"
+        ],
+        "count": 1
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "grape",
+            "amount": 1.0,
+            "unit": "units",
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 1.607
+    },
+    {
+      "case": {
+        "messages": [
+          "Tell me the weather."
+        ],
+        "error": "not_shopping"
+      },
+      "passed": true,
+      "draft": null,
+      "error": "not_shopping",
+      "seconds": 0.706
+    },
+    {
+      "case": {
+        "messages": [
+          "Write me a poem."
+        ],
+        "error": "not_shopping"
+      },
+      "passed": true,
+      "draft": null,
+      "error": "not_shopping",
+      "seconds": 14.131
+    },
+    {
+      "case": {
+        "messages": [
+          "Please find three servings of organic seasonal fruit under $20."
+        ],
+        "items": [
+          [
+            "fruit",
+            3,
+            "servings"
+          ]
+        ],
+        "budget": 2000
+      },
+      "passed": true,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "fruit",
+            "amount": 3.0,
+            "unit": "servings",
+            "organic": true,
+            "seasonal": true
+          }
+        ],
+        "budgetCents": 2000,
+        "question": ""
+      },
+      "error": null,
+      "seconds": 0.001
+    }
+  ]
+}

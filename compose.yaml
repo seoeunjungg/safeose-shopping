@@ -1,0 +1,125 @@
+# Local demo only. Public ports are loopback-bound; no real payments.
+x-shopping-environment: &shopping-environment
+  AUTH_MODE: keycloak
+  CATALOG: market
+  CONVERSATION_MODE: "true"
+  INTERPRETER: ${SHOPPING_INTERPRETER:-ollama}
+  MODEL_URL: http://ollama:11434
+  MODEL_NAME: ${SHOPPING_MODEL:-qwen2.5:3b}
+  DATABASE_URL: postgresql+psycopg://demo:local-demo-password@postgres/shopping
+  OIDC_ISSUER: http://localhost:8080/realms/safeose
+  OIDC_BACKCHANNEL: http://keycloak:8080/realms/safeose
+
+x-replica: &replica
+  build: .
+  image: safeose-shopping-app:local
+  command: [uvicorn, app.replica:app, --host, 0.0.0.0, --port, "8001", --no-access-log]
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+    interval: 3s
+    timeout: 3s
+    retries: 30
+  depends_on:
+    init: {condition: service_completed_successfully}
+    model-init: {condition: service_completed_successfully}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: local-demo-password
+      POSTGRES_DB: shopping
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U demo -d shopping]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: [start-dev, --import-realm]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: demo
+      KC_DB_PASSWORD: local-demo-password
+      KC_HOSTNAME: http://localhost:8080
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: local-admin-password
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./infra/safeose-realm.json:/opt/keycloak/data/import/safeose-realm.json:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  ollama:
+    image: ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec
+    volumes:
+      - model-data:/root/.ollama
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  model-init:
+    image: ollama/ollama@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: [ollama, pull, "${SHOPPING_MODEL:-qwen2.5:3b}"]
+    depends_on:
+      ollama: {condition: service_healthy}
+
+  init:
+    build: .
+    image: safeose-shopping-app:local
+    command: [sh, -c, "python -m app.seed && python -m app.setup_identity"]
+    environment:
+      <<: *shopping-environment
+      KEYCLOAK_ADMIN_USER: admin
+      KEYCLOAK_ADMIN_PASSWORD: local-admin-password
+    depends_on:
+      postgres: {condition: service_healthy}
+      keycloak: {condition: service_started}
+
+  replica-a:
+    <<: *replica
+    environment:
+      <<: *shopping-environment
+      REPLICA_ID: A
+
+  replica-b:
+    <<: *replica
+    environment:
+      <<: *shopping-environment
+      REPLICA_ID: B
+
+  load-balancer:
+    image: haproxy:3.2-alpine
+    volumes:
+      - ./infra/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports: ["127.0.0.1:8001:8001", "127.0.0.1:8404:8404"]
+    depends_on:
+      replica-a: {condition: service_healthy}
+      replica-b: {condition: service_healthy}
+
+  buyer:
+    build: .
+    image: safeose-shopping-app:local
+    environment:
+      <<: *shopping-environment
+      SHOPPING_URL: http://load-balancer:8001/nlip/
+      TOPOLOGY_URL: http://load-balancer:8404/;csv
+      APP_ORIGIN: http://localhost:8000
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      load-balancer: {condition: service_started}
+      keycloak: {condition: service_started}
+
+volumes:
+  model-data:
+  postgres-data:

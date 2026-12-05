@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-11-24T20:26:01.761931+00:00",
+  "stack": "Keycloak OAuth + HAProxy + two replicas + PostgreSQL",
+  "system": {
+    "auth": "keycloak",
+    "database": "PostgreSQL",
+    "balanced": true,
+    "replicas": [
+      {
+        "id": "A",
+        "healthy": true
+      },
+      {
+        "id": "B",
+        "healthy": true
+      }
+    ],
+    "catalog": "market",
+    "interpreter": "ollama"
+  },
+  "catalogSource": "USDA produce snapshot + UCI historical retail; retail USD prices use illustrative conversion",
+  "shoppingRequest": "Two tea towels and one bath sponge under $15.",
+  "authFlow": "Authorization code with PKCE; access token carried inside NLIP",
+  "wrongShopperRejected": true,
+  "tamperedTokenRejected": true,
+  "foreignPaymentRejected": true,
+  "missingApprovalRejected": true,
+  "failedReplica": "B",
+  "survivingReplica": "A",
+  "contextPreservedAfterSIGKILL": true,
+  "lostResponseRetrySameOrder": true,
+  "concurrentRequests": 16,
+  "distinctOrders": 1,
+  "failureScope": "One application container, not physical host or shared-database failure"
+}

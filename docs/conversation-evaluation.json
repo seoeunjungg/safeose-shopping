@@ -1,0 +1,113 @@
+{
+  "recordedAt": "2026-11-29T01:25:12.823070+00:00",
+  "system": {
+    "auth": "keycloak",
+    "database": "PostgreSQL",
+    "balanced": true,
+    "replicas": [
+      {
+        "id": "A",
+        "healthy": true
+      },
+      {
+        "id": "B",
+        "healthy": true
+      }
+    ],
+    "catalog": "market",
+    "interpreter": "ollama",
+    "model": "qwen2.5:3b",
+    "conversationMode": true
+  },
+  "catalogListings": 13341,
+  "categories": [
+    {
+      "name": "Arts Crafts & Sewing",
+      "count": 8
+    },
+    {
+      "name": "Baby",
+      "count": 2538
+    },
+    {
+      "name": "Beauty",
+      "count": 772
+    },
+    {
+      "name": "Books",
+      "count": 13
+    },
+    {
+      "name": "Clothing",
+      "count": 362
+    },
+    {
+      "name": "Electronics",
+      "count": 54
+    },
+    {
+      "name": "Food",
+      "count": 3776
+    },
+    {
+      "name": "Home",
+      "count": 455
+    },
+    {
+      "name": "Household Essentials",
+      "count": 1807
+    },
+    {
+      "name": "Party & Occasions",
+      "count": 66
+    },
+    {
+      "name": "Personal Care",
+      "count": 2199
+    },
+    {
+      "name": "Pets",
+      "count": 68
+    },
+    {
+      "name": "Premium Beauty",
+      "count": 398
+    },
+    {
+      "name": "Toys",
+      "count": 825
+    }
+  ],
+  "queryMatches": {
+    "bath towels": 2,
+    "shampoo": 106,
+    "toothpaste": 67,
+    "rice": 113,
+    "laundry detergent": 40
+  },
+  "postgresOrderCount": 1,
+  "restoredReplicaRead": "B",
+  "plainYesRejected": true,
+  "clientTotalRejected": true,
+  "lowApprovalRejected": true,
+  "failedReplica": "B",
+  "continuedByReplica": "A",
+  "clarificationPreservedOtherItems": true,
+  "initialRevision": 1,
+  "afterClarification": 2,
+  "afterBudgetChange": 3,
+  "replayedMessages": 12,
+  "messageTurnsAfterReplays": 4,
+  "staleApprovalRejected": true,
+  "wrongOwnerRejected": true,
+  "foreignPaymentRejected": true,
+  "missingApprovalRejected": true,
+  "concurrentPurchaseRequests": 16,
+  "distinctOrders": 1,
+  "closedTaskRevisionRejected": true,
+  "unrelatedPromptRejected": true,
+  "catalogQueries": 20,
+  "catalogP50Ms": 41.4,
+  "catalogP95Ms": 59.14,
+  "limits": "Local Docker process-failure test. Historical retail snapshot, mock orders, no live stock. Catalog timing includes HTTP/OAuth checks; not a model throughput benchmark."
+}

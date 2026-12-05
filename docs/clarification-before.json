@@ -1,0 +1,203 @@
+{
+  "recordedAt": "2026-11-29T03:35:20.090049+00:00",
+  "phase": "before",
+  "samples": [
+    {
+      "prompt": "Could you find some shampoo and conditioner for under twenty dollars?",
+      "repeat": 0,
+      "ms": 37550.14,
+      "modelCalls": 1,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "shampoo",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "conditioner",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2000,
+        "question": ""
+      },
+      "error": null,
+      "model": {
+        "wallMs": 37541.44,
+        "load_duration": 31006074097,
+        "prompt_eval_duration": 2191909000,
+        "eval_duration": 4323891000,
+        "eval_count": 125
+      }
+    },
+    {
+      "prompt": "I want some toothpaste.",
+      "repeat": 0,
+      "ms": 1745.2,
+      "modelCalls": 1,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "toothpaste",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "model": {
+        "wallMs": 1741.4,
+        "load_duration": 1151875,
+        "prompt_eval_duration": 148689000,
+        "eval_duration": 1576538000,
+        "eval_count": 52
+      }
+    },
+    {
+      "prompt": "Can you find rice and laundry detergent under $30?",
+      "repeat": 0,
+      "ms": 3246.78,
+      "modelCalls": 1,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "rice",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "laundry detergent",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 3000,
+        "question": ""
+      },
+      "error": null,
+      "model": {
+        "wallMs": 3243.23,
+        "load_duration": 4001125,
+        "prompt_eval_duration": 141186000,
+        "eval_duration": 3088416000,
+        "eval_count": 88
+      }
+    },
+    {
+      "prompt": "Could you find some shampoo and conditioner for under twenty dollars?",
+      "repeat": 1,
+      "ms": 7326.39,
+      "modelCalls": 1,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "shampoo",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "conditioner",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 2000,
+        "question": ""
+      },
+      "error": null,
+      "model": {
+        "wallMs": 7323.24,
+        "load_duration": 585458,
+        "prompt_eval_duration": 445231000,
+        "eval_duration": 6869935000,
+        "eval_count": 166
+      }
+    },
+    {
+      "prompt": "I want some toothpaste.",
+      "repeat": 1,
+      "ms": 1682.83,
+      "modelCalls": 1,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "toothpaste",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": null,
+        "question": ""
+      },
+      "error": null,
+      "model": {
+        "wallMs": 1681.54,
+        "load_duration": 426833,
+        "prompt_eval_duration": 135420000,
+        "eval_duration": 1535853000,
+        "eval_count": 52
+      }
+    },
+    {
+      "prompt": "Can you find rice and laundry detergent under $30?",
+      "repeat": 1,
+      "ms": 3432.23,
+      "modelCalls": 1,
+      "draft": {
+        "intent": "shopping",
+        "items": [
+          {
+            "query": "rice",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          },
+          {
+            "query": "laundry detergent",
+            "amount": null,
+            "unit": null,
+            "organic": false,
+            "seasonal": false
+          }
+        ],
+        "budgetCents": 3000,
+        "question": ""
+      },
+      "error": null,
+      "model": {
+        "wallMs": 3429.95,
+        "load_duration": 490292,
+        "prompt_eval_duration": 140968000,
+        "eval_duration": 3276360000,
+        "eval_count": 88
+      }
+    }
+  ],
+  "boundary": "Conversation planner in Docker, same catalog/model/inputs, no concurrent tests or builds. Model explicitly unloaded before sample 1; later samples warm when inference occurs. Excludes OAuth/NLIP HTTP, offer creation, UI."
+}
